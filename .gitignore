@@ -1,0 +1,14 @@
+# 本地运行与安装产物（不要提交）
+node/
+node.exe
+palm-path.txt
+state.json
+update.log
+update.log.old
+injector.lock
+zh-seed.json
+*.lnk
+
+# 发布打包临时目录
+dist/
+*.zip
