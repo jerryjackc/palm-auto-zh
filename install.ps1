@@ -53,7 +53,7 @@ if (-not $palmExe) {
 }
 if (-not $palmExe) { Write-Host '没有找到 palm.exe，安装已取消。' -ForegroundColor Red; exit 1 }
 Write-Host ('已找到官方 Palm：' + $palmExe) -ForegroundColor Green
-Set-Content -LiteralPath (Join-Path $scriptDir 'palm-path.txt') -Value $palmExe -Encoding UTF8
+[IO.File]::WriteAllText((Join-Path $scriptDir 'palm-path.txt'), $palmExe, (New-Object System.Text.UTF8Encoding($false)))
 
 # 检查 Node：便携 node 优先，其次系统 Node
 $nodeExe = Join-Path $scriptDir 'node\node.exe'

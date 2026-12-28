@@ -35,7 +35,7 @@ function resolvePalmExe() {
   const tryPath = (p) => {
     if (!p) return '';
     try {
-      const q = String(p).trim().replace(/^"|"$/g, '');
+      const q = String(p).replace(/^\uFEFF/, '').trim().replace(/^"|"$/g, '');
       if (q && fs.existsSync(q) && fs.statSync(q).isFile()) return path.resolve(q);
     } catch {}
     return '';
@@ -44,7 +44,7 @@ function resolvePalmExe() {
   if (fromEnv) return fromEnv;
   try {
     if (fs.existsSync(CONFIG_FILE)) {
-      const lines = fs.readFileSync(CONFIG_FILE, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const lines = fs.readFileSync(CONFIG_FILE, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       for (const line of lines) {
         if (line.startsWith('#')) continue;
         const ok = tryPath(line);
